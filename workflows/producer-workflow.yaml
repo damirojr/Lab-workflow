@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+
+metadata:
+  generateName: producer-
+
+spec:
+  entrypoint: produce
+
+  templates:
+  - name: produce
+
+    container:
+      image: rabbit-producer:v4
+      imagePullPolicy: Never
+
+      command:
+      - python
+
+      args:
+      - producer.py
+
+      env:
+      - name: RABBITMQ_HOST
+        value: rabbitmq.messaging.svc.cluster.local
+
+      - name: QUEUE_NAME
+        value: orders

@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: rabbitmq
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: rabbitmq
+
+  template:
+    metadata:
+      labels:
+        app: rabbitmq
+
+    spec:
+
+      nodeSelector:
+{{- toYaml .Values.rabbitmq.nodeSelector | nindent 8 }}
+
+      containers:
+      - name: rabbitmq
+
+        image: "{{ .Values.rabbitmq.image.repository }}:{{ .Values.rabbitmq.image.tag }}"
+
+        ports:
+        - containerPort: 5672
+
+        - containerPort: 15672

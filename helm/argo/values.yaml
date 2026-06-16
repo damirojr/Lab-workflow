@@ -1,0 +1,10 @@
+ingress:
+  enabled: true
+
+  className: nginx
+
+  host: argo.lab.test
+  
+server:
+  extraArgs:
+    - --auth-mode=server

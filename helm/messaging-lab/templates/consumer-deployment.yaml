@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rabbit-consumer
+spec:
+  replicas: {{ .Values.consumer.replicaCount }}
+
+  selector:
+    matchLabels:
+      app: rabbit-consumer
+
+  template:
+    metadata:
+      labels:
+        app: rabbit-consumer
+
+    spec:
+      containers:
+      - name: rabbit-consumer
+
+        image: "{{ .Values.consumer.image.repository }}:{{ .Values.consumer.image.tag }}"
+
+        imagePullPolicy: {{ .Values.consumer.image.pullPolicy }}
+
+        env:
+        - name: RABBITMQ_HOST
+          value: "{{ .Values.rabbitmq.host }}"
+
+        - name: QUEUE_NAME
+          value: "{{ .Values.queue.name }}"
+
+        ports:
+        - containerPort: 8080

@@ -1,0 +1,45 @@
+consumer:
+  replicaCount: 1
+
+  image:
+    repository: rabbit-consumer
+    tag: v1
+    pullPolicy: Never
+
+  nodeSelector:
+    workload: consumer
+
+producer:
+  enabled: true
+
+  image:
+    repository: rabbit-producer
+    tag: v4
+    pullPolicy: Never
+
+  nodeSelector:
+    workload: producer
+
+rabbitmq:
+  host: rabbitmq
+  image:
+    repository: rabbitmq
+    tag: 4-management
+
+  nodeSelector:
+    workload: producer
+
+  ingress:
+    enabled: true
+
+    className: nginx
+
+    host: rabbitmq.lab.test
+queue:
+  name: orders
+
+argo:
+  ingress:
+    enabled: true
+    className: nginx
+    host: argo.lab.test

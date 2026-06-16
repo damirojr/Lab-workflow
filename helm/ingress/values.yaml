@@ -1,0 +1,17 @@
+controller:
+  replicaCount: 1
+
+  service:
+    type: ClusterIP
+
+  hostPort:
+    enabled: true
+
+  metrics:
+    enabled: true
+
+  ingressClassResource:
+    default: true
+
+  nodeSelector:
+    kubernetes.io/hostname: kind-control-plane
